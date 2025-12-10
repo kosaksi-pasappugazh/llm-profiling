@@ -1,0 +1,77 @@
+Model: deepseek-ai/deepseek-coder-1.3b-base
+
+tokenization = 1.302 ms
+
+CPU RUN:
+-----------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                                 Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg    # of Calls  
+-----------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                             aten::mm        88.10%     241.778ms        88.13%     241.860ms       1.431ms           169  
+                                  MPS_inference_block         4.68%      12.845ms       100.00%     274.437ms     274.437ms             1  
+                                            aten::mul         1.33%       3.641ms         1.33%       3.648ms      16.583us           220  
+                                           aten::silu         1.17%       3.205ms         1.17%       3.205ms     133.543us            24  
+    aten::_scaled_dot_product_flash_attention_for_cpu         1.05%       2.883ms         1.25%       3.429ms     142.884us            24  
+                                            aten::cat         0.34%     943.455us         0.49%       1.354ms      13.960us            97  
+                                      aten::transpose         0.32%     885.614us         0.45%       1.229ms       2.999us           410  
+                                            aten::add         0.32%     884.457us         0.38%       1.045ms       7.208us           145  
+                                         aten::matmul         0.28%     779.299us        88.68%     243.381ms       1.432ms           170  
+                                         aten::linear         0.18%     494.786us        89.22%     244.845ms       1.449ms           169  
+                                     aten::as_strided         0.18%     493.032us         0.18%     493.032us       0.692us           712  
+                                          aten::slice         0.18%     489.453us         0.22%     611.698us       2.538us           241  
+                                              aten::t         0.16%     444.829us         0.37%       1.004ms       5.939us           169  
+                                           aten::view         0.16%     428.143us         0.16%     428.143us       1.592us           269  
+                                            aten::pow         0.16%     427.991us         0.17%     470.916us       9.611us            49  
+                                           aten::div_         0.13%     366.038us         0.29%     801.837us      16.364us            49  
+                                            aten::sum         0.11%     307.794us         0.14%     391.251us       7.985us            49  
+                                           aten::mean         0.11%     299.367us         0.54%       1.492ms      30.458us            49  
+                                            aten::neg         0.11%     289.711us         0.11%     289.711us       6.036us            48  
+                                   aten::_unsafe_view         0.10%     267.531us         0.10%     267.531us       1.574us           170  
+                                       aten::_to_copy         0.09%     248.833us         0.20%     540.289us       5.297us           102  
+                                        aten::reshape         0.08%     209.768us         0.20%     554.117us       2.827us           196  
+                                          aten::empty         0.07%     196.546us         0.07%     196.546us       1.611us           122  
+                                             aten::to         0.07%     190.717us         0.27%     731.006us       2.413us           303  
+                                          aten::copy_         0.07%     187.121us         0.07%     187.121us       1.835us           102  
+                                         aten::narrow         0.07%     182.007us         0.15%     410.710us       2.832us           145  
+                   aten::scaled_dot_product_attention         0.07%     178.749us         1.31%       3.608ms     150.331us            24  
+                                      aten::unsqueeze         0.05%     143.961us         0.06%     166.250us       3.197us            52  
+                                  aten::empty_strided         0.05%     138.710us         0.05%     138.710us       1.101us           126  
+                                          aten::rsqrt         0.05%     128.669us         0.05%     128.669us       2.626us            49  
+-----------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 274.437ms
+
+MPS RUN:
+----------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                                Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg    # of Calls  
+----------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                 MPS_inference_block        57.78%      23.623ms       100.00%      40.886ms      40.886ms             1  
+                                           aten::cat        10.47%       4.279ms        10.47%       4.279ms      44.112us            97  
+                                        aten::linear         6.37%       2.605ms         6.86%       2.806ms      16.606us           169  
+    aten::_scaled_dot_product_attention_math_for_mps         5.42%       2.214ms         5.51%       2.254ms      93.922us            24  
+                                           aten::pow         3.72%       1.521ms         3.91%       1.599ms      32.643us            49  
+                                          aten::mean         3.67%       1.499ms         3.67%       1.499ms      30.595us            49  
+                           aten::_local_scalar_dense         2.04%     834.540us         2.05%     837.456us      16.749us            50  
+                                           aten::mul         1.72%     704.165us         1.75%     715.540us       3.252us           220  
+                                          aten::silu         1.56%     639.709us         1.67%     683.375us      28.474us            24  
+                                           aten::add         1.35%     550.876us         1.83%     748.001us       5.159us           145  
+                                         aten::empty         0.74%     303.085us         0.74%     303.085us       1.042us           291  
+                                         aten::copy_         0.65%     264.504us         0.65%     264.504us       2.116us           125  
+                                     aten::transpose         0.39%     161.249us         0.53%     215.959us       2.226us            97  
+                                      aten::_to_copy         0.39%     158.905us         1.02%     416.833us       4.127us           101  
+                                         aten::slice         0.37%     151.211us         0.49%     198.712us       2.070us            96  
+                                    aten::as_strided         0.31%     126.918us         0.31%     126.918us       0.512us           248  
+                                            aten::to         0.31%     125.667us         1.33%     542.500us       2.136us           254  
+                                         aten::rsqrt         0.31%     125.038us         0.31%     125.038us       2.552us            49  
+                                           aten::neg         0.31%     124.958us         0.31%     124.958us       2.603us            48  
+                                          aten::view         0.24%      97.629us         0.24%      97.629us       0.976us           100  
+                                 aten::empty_strided         0.24%      97.504us         0.24%      97.504us       0.774us           126  
+                                  aten::index_select         0.21%      87.583us         0.22%      90.291us      90.291us             1  
+                                           aten::bmm         0.19%      79.125us         0.19%      79.125us      79.125us             1  
+                                     aten::unsqueeze         0.17%      67.920us         0.22%      91.002us       1.750us            52  
+                                           aten::all         0.16%      63.458us         0.16%      63.458us      63.458us             1  
+                                        aten::arange         0.11%      46.042us         0.22%      91.333us      45.666us             2  
+                                    aten::empty_like         0.10%      42.916us         0.21%      85.413us       1.743us            49  
+                  aten::scaled_dot_product_attention         0.10%      42.711us         5.62%       2.297ms      95.701us            24  
+                                          aten::item         0.09%      37.460us         2.14%     874.916us      17.498us            50  
+                                       aten::detach_         0.07%      29.002us         0.12%      49.209us       1.025us            48  
+----------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 40.886ms
